@@ -1,0 +1,21 @@
+DELIMITER $$
+
+CREATE PROCEDURE generate_full_data()
+BEGIN
+    DECLARE i INT DEFAULT 1;
+
+    WHILE i <= 100 DO
+        INSERT INTO investors (name, email, city, created_at)
+        VALUES (
+            CONCAT('Investor_', i),
+            IF(i % 10 = 0, 'duplicate@mail.com', CONCAT('user', i, '@mail.com')),
+            ELT(1 + FLOOR(RAND()*5), 'Mumbai', 'Delhi', 'Pune', 'Chennai', 'Bangalore'),
+            DATE_SUB(CURDATE(), INTERVAL FLOOR(RAND()*1000) DAY)
+        );
+        SET i = i + 1;
+    END WHILE;
+END $$
+
+DELIMITER ;
+
+CALL generate_full_data();

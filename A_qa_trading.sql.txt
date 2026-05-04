@@ -1,0 +1,49 @@
+CREATE DATABASE qa_trading;
+USE qa_trading;
+SHOW DATABASES;
+CREATE TABLE investors (
+    investor_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    email VARCHAR(100),
+    city VARCHAR(50),
+    created_at DATE
+);
+
+CREATE TABLE accounts (
+    account_id INT AUTO_INCREMENT PRIMARY KEY,
+    investor_id INT,
+    account_type VARCHAR(50),
+    balance DECIMAL(12,2),
+    status VARCHAR(20),
+    FOREIGN KEY (investor_id) REFERENCES investors(investor_id)
+);
+
+CREATE TABLE instruments (
+    instrument_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    type VARCHAR(50),
+    risk_level VARCHAR(20)
+);
+
+CREATE TABLE orders (
+    order_id INT AUTO_INCREMENT PRIMARY KEY,
+    account_id INT,
+    instrument_id INT,
+    order_type VARCHAR(10),
+    quantity INT,
+    price DECIMAL(10,2),
+    order_date DATE,
+    FOREIGN KEY (account_id) REFERENCES accounts(account_id),
+    FOREIGN KEY (instrument_id) REFERENCES instruments(instrument_id)
+);
+
+CREATE TABLE transactions (
+    txn_id INT AUTO_INCREMENT PRIMARY KEY,
+    order_id INT,
+    txn_amount DECIMAL(12,2),
+    txn_date DATE,
+    status VARCHAR(20),
+    FOREIGN KEY (order_id) REFERENCES orders(order_id)
+);
+
+SHOW TABLES;
