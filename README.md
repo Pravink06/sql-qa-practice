@@ -2,6 +2,13 @@
 
 This project contains SQL scripts for practicing QA scenarios in capital market domain.
 
+## QA Focus
+This project simulates data validation scenarios including:
+- Aggregation checks
+- Edge case detection
+- Data consistency validation
+- Risk vs return analysis
+
 ## Contents
 - Schema creation
 - Data generation (250 rows)
@@ -14,3 +21,8 @@ This project contains SQL scripts for practicing QA scenarios in capital market 
 
 ## Tools
 - MySQL Workbench
+
+## Business Rules
+- High risk investments should generally have higher returns
+- Negative returns should be analyzed
+- Investor duplication should be flagged

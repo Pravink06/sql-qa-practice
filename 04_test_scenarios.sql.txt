@@ -1,0 +1,17 @@
+-- Test 1: Negative returns validation
+SELECT * FROM investments
+WHERE returns_percentage < 0;
+
+-- Expected: Should exist but flagged for review
+
+-- Test 2: High risk with low investment mismatch
+SELECT * FROM investments
+WHERE risk_level = 'High' AND investment_amount < 20000;
+
+-- Expected: Possible data inconsistency
+
+-- Test 3: Duplicate investor entries
+SELECT investor_name, COUNT(*)
+FROM investments
+GROUP BY investor_name
+HAVING COUNT(*) > 1;
