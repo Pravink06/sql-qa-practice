@@ -1,0 +1,235 @@
+🧱 Build Your FIRST JOIN (Step-by-step thinking)
+🎯 Goal:
+
+👉 Get:
+
+investor_name
+investment_amount
+🧠 Step 1 — FROM (start point)
+
+👉 Which table has name?
+→ investors
+
+🧠 Step 2 — JOIN (bring second table)
+
+👉 Which table has amount?
+→ investments_data
+
+🧠 Step 3 — CONNECTION
+
+👉 Common column:
+→ investment_id
+
+✅ Final Query
+SELECT i.investor_name, d.investment_amount
+FROM investors i
+JOIN investments_data d
+ON i.investment_id = d.investment_id;
+__________________________________________________________________________
+
+Q2- Task -
+Task:
+
+👉 Get:
+
+investor_name
+city
+investment_type
+
+Answer- 
+From investors a 
+JOIN investments_data b 
+on a.investment_id = b.investment_id 
+
+_____________________________________________________________
+QUE 3 - 
+
+🧱 Pattern you must follow
+SELECT ...
+FROM table1
+JOIN table2
+ON condition
+WHERE condition;
+👉 Get:
+
+investor_name
+city
+investment_type
+
+👉 ONLY for:
+
+city = 'Bangalore'
+investment_type = 'IPO'
+
+ANS- 
+
+SELECT a.investor_name, a.city, b.investment_type
+From investors a 
+JOIN investments_data b 
+on a.investment_id = b.investment_id 
+WHERE city = 'Bangalore' AND investment_type = 'IPO'
+
+_________________________________________________________________
+QUE 4-
+🧪 YOUR TASK
+
+👉 Get:
+
+investor_name
+investment_amount
+
+👉 Condition:
+👉 Only those where investment is missing
+
+ANS-
+
+SELECT a.investor_name , b.investment_amount
+FROM investors a 
+LEFT JOIN investments_data b
+ON a.investment_id = b.investment_id
+WHERE b.investment_id IS NULL;
+
+___________________________________________________________________
+QUE- 5
+🧪 TASK 1 (Core)
+
+👉 Get:
+
+city
+total number of investments
+
+📌 Structure
+SELECT column, COUNT(*)
+FROM ...
+JOIN ...
+ON ...
+GROUP BY column;
+
+ANS-
+
+SELECT a.city, COUNT(*)
+FROM investors a
+JOIN investments_data b
+ON a.investment_id = b.investment_id
+GROUP BY a.city;
+_____________________________________________________________________
+QUE - 6
+
+🎯 Task
+
+👉 Get:
+
+investor_name
+city
+returns_percentage
+
+👉 Condition:
+👉 Only show loss-making investments
+
+ANS- 
+SELECT a.investor_name , a.city , b.returns_percentage
+FROM investors a 
+JOIN investments_data b 
+ON a.investment_id = b.investment_id
+WHERE returns_percentage < 0 ;
+
+________________________________________________
+
+QUE 7 - Duplicates 
+🧪 Task 1
+
+👉 Find duplicate investor_name  -- > SELECT investor_name , COUNT(*) FROM investors GROUP BY investor_name HAVING COUNT(*) >1; 
+
+🧪 Task 2
+
+👉 Find duplicate investment_id in investments_data --SELECT investment_id ,COUNT(*) FROM investments_data GROUP BY investment_id HAVING COUNT(*) >1;
+
+🧪 Task 3
+
+👉 Find rows where investment_amount is NULL  -- SELECT * FROM investments_data WHERE investment_amount is NULL ;
+
+🧪 Task 4 (JOIN + QA)
+
+👉 Find investments that have no matching investor--
+SELECT b.*
+FROM investments_data b
+LEFT JOIN investors a
+ON b.investment_id = a.investment_id
+WHERE a.investment_id IS NULL;
+
+
+🧪 Task 5 (Harder)
+
+👉 Find exact duplicate rows in investors table
+
+SELECT investment_id , investor_name, investor_type, age, city , COUNT(*) 
+from investors 
+GROUP BY investment_id , investor_name, investor_type, age, city 
+Having COUNT(*) >1;
+_______________________________________________________________________________________________________
+
+QUE 8 -
+
+TASK 1 — Multi-column duplicate
+
+👉 Find:
+
+investor_name
+instrument_name
+
+👉 Which appear more than once
+
+ANS- 
+select a. investor_name , b.instrument_name , COUNT(*)
+FROM investors a 
+Join investments_data b
+ON a.investment_id = b.investment_id
+GROUP BY investor_name, instrument_name
+HAVING COUNT(*) >1;
+
+___-----------------------------
+
+🧪 TASK 2 — Strong QA Case
+
+👉 Find:
+
+investor_name
+instrument_name
+investment_amount
+
+👉 Which appear more than once
+
+👉 This detects exact duplicate transactions
+
+ANS-
+select a. investor_name , b.instrument_name , investment_amount , COUNT(*)
+FROM investors a 
+Join investments_data b
+ON a.investment_id = b.investment_id
+GROUP BY investor_name, instrument_name, investment_amount
+HAVING COUNT(*) >1;
+
+------------------------------------
+🧪 TASK 3 — Suspicious Data (Advanced Thinking)
+
+👉 Find:
+
+Same investor
+Same instrument
+
+👉 BUT:
+
+Different investment_amount
+
+ANS-
+SELECT a.investor_name, b.instrument_name
+FROM investors a
+JOIN investments_data b
+ON a.investment_id = b.investment_id
+GROUP BY a.investor_name, b.instrument_name
+HAVING COUNT(DISTINCT b.investment_amount) > 1;
+
+______________________________________________________________________________
+
+
+
