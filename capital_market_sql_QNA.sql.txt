@@ -231,5 +231,137 @@ HAVING COUNT(DISTINCT b.investment_amount) > 1;
 
 ______________________________________________________________________________
 
+QUE 9
+
+Subquery
+
+🧪 TASK 1 (Start simple)
+
+👉 Find:
+
+investors whose investment_amount is greater than average investment
+
+SELECT *
+FROM investments_data
+WHERE investment_amount > (
+    SELECT AVG(investment_amount)
+    FROM investments_data
+);
+
+----------------------------------------------------------------------
+🎯 Scenario- TASK 2
+
+👉 Find investors whose investment_amount is the highest
+
+Select a. investor_name , b.investment_amount
+from investors a 
+join investments_data b
+ON a.investment_id = b.investment_id
+WHERE investment_amount = (Select max(investment_amount) from investments_data);
+----------------------------------------------------------------------------
+TASK 3- 
+🎯 Scenario
+
+👉 Find investors whose returns_percentage is below average returns
+
+ANS=
+Select a.investor_name , b.returns_percentage
+from investors a 
+JOIN investments_data b
+on a.investment_id = b.investment_id
+Where b.returns_percentage < (Select avg(returns_percentage) from investments_data)
+
+_____________________________________________________________________________________________________
+
+QUE 
+CORRELATED SUBQUERY
+
+Find investors whose investment_amount is greater than average investment_amount of THEIR city.
+
+ANS- 
+
+Select a.investor_name , a. city , b. investment_amount
+From investors a 
+JOIN investments_data b
+On a.investment_id = b.investment_id
+Where investment_amount > 
+(Select AVG(b2.investment_amount) 
+from investors a2 
+JOIN investments_data b2
+on a2.investment_id = b2.investment_id
+WHERE a2.city= a.city)
+
+------------------------------------------------------------------------------------------------------
+Risk team says:
+
+“Find investors whose returns are below average returns of THEIR investment_type.”
+
+SELECT a.investor_name , b.investment_type, b.returns_percentage
+FROM investors a
+JOIN investments_data b
+ON a.investment_id = b.investment_id
+WHERE returns_percentage < 
+(SELECT avg(b2.returns_percentage) 
+FROM investments_data b2
+JOIN investors a2
+ON a2.investment_id = b2.investment_id
+WHERE b.investment_type = b2.investment_type)
+
+___________________________________________________________________________________
+
+QUE- CASE WHEN 
+
+TASK 
+
+🎯 Requirement
+
+Classify investors based on returns:
+
+Condition	Label
+returns_percentage < 0	Loss
+returns_percentage between 0 and 10	Average
+> 10	Profit
+
+QUERY-
+
+Select a.investor_name , b.returns_percentage,
+CASE 
+WHEN returns_percentage < 0 THEN 'Loss'
+WHEN returns_percentage Between 0 and 10 THEN 'Average'
+ELSE 'Profit'
+END AS 'Performance Status'
+
+FROM investors a 
+JOIN investments_data b
+ON a.investment_id = b.investment_id
+
+--------------------------------------------
+
+TASK 
+
+Compliance team wants investment category based on amount:
+
+investment_amount	Category
+< 100000	Small Investment
+100000 to 500000	Medium Investment
+> 500000	Large Investment
+
+
+QUERY 
+
+Select a.investor_name , b.investment_amount , 
+CASE 
+	WHEN investment_amount < 100000 THEN 'Small Investment'
+    WHEN investment_amount between 100000 AND 500000 THEN 'Medium Investment'
+    ELSE 'Large Investment'
+    END AS 'investment_category'
+    
+    FROM investors a 
+    JOIN investments_data b
+    ON a.investment_id = b.investment_id
+
+
+
+
 
 
